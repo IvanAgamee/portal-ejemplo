@@ -1,4 +1,7 @@
 <script setup>
+import { ref } from 'vue'
+import LinkOptionsModal from '../components/LinkOptionsModal.vue'
+
 const estados = [
   { nombre: 'Aguascalientes', url: 'https://epagos.aguascalientes.gob.mx/controlvehicular/Vehicular/Index' },
   { nombre: 'Baja California', url: 'https://tramites.ebajacalifornia.gob.mx/ventanillaunica/tramites/controlvehicular/refrendo' },
@@ -11,9 +14,16 @@ const estados = [
   { nombre: 'Colima', url: 'https://pagosyservicios.col.gob.mx/DecEstatales/PagoVehicular' },
   { nombre: 'Durango', url: 'https://www.app-pagos.durango.gob.mx/tramite/DPC-Refrendo' },
   { nombre: 'Guanajuato', url: 'https://refrendo.guanajuato.gob.mx/' },
-  { nombre: 'Guerrero', url: 'https://esefina.ingresos-guerrero.gob.mx/Tenencia/ModuloExterno/' },
+  { nombre: 'Guerrero', url: 'https://esefina.ingresos-guerrero.gob.mx/PRC/Comprobante.html' },
   { nombre: 'Hidalgo', url: 'https://ehacienda.hidalgo.gob.mx/Transparencia/VentanillaCiudadana' },
   { nombre: 'Jalisco', url: 'https://gobiernoenlinea1.jalisco.gob.mx/serviciosVehiculares/adeudos' },
+  {
+    nombre: 'Estado de México',
+    opciones: [
+      { label: 'Consultar Placa', url: 'https://pagosytramites.edomex.gob.mx/controlv/faces/cv/consultas/ConsultaPagos/ConsultaPagos.xhtml' },
+      { label: 'Consultar baja', url: 'https://tenencia.edomex.gob.mx/TenenciaIndividual/tenencia/A06E1A88B8A6ED4B/#/' },
+    ],
+  },
   { nombre: 'Michoacán', url: 'https://refrendodigital.michoacan.gob.mx/' },
   { nombre: 'Nayarit', url: 'https://hacienda.minayarit.gob.mx/pagos/consulta-de-adeudos/vehiculo-4' },
   { nombre: 'Nuevo León', url: 'https://icvnl.gob.mx/EstadodeCuenta' },
@@ -31,6 +41,14 @@ const estados = [
   { nombre: 'Yucatán', url: 'https://pontealdia.yucatan.gob.mx' },
   { nombre: 'Zacatecas', url: 'https://portaltributario.zacatecas.gob.mx/vehicular/presupuestoTenencia.jsp' },
 ]
+
+const modalAbierto = ref(false)
+const estadoModal = ref(null)
+
+function abrirModal(estado) {
+  estadoModal.value = estado
+  modalAbierto.value = true
+}
 </script>
 
 <template>
@@ -42,18 +60,33 @@ const estados = [
 
     <main>
       <div class="grid">
-        <a
-          v-for="estado in estados"
-          :key="estado.nombre"
-          :href="estado.url ?? undefined"
-          :target="estado.url ? '_blank' : undefined"
-          :rel="estado.url ? 'noopener noreferrer' : undefined"
-          :class="['btn', { disabled: !estado.url }]"
-        >
-          {{ estado.nombre }}
-        </a>
+        <template v-for="estado in estados" :key="estado.nombre">
+          <button
+            v-if="estado.opciones"
+            type="button"
+            class="btn"
+            @click="abrirModal(estado)"
+          >
+            {{ estado.nombre }}
+          </button>
+          <a
+            v-else
+            :href="estado.url ?? undefined"
+            :target="estado.url ? '_blank' : undefined"
+            :rel="estado.url ? 'noopener noreferrer' : undefined"
+            :class="['btn', { disabled: !estado.url }]"
+          >
+            {{ estado.nombre }}
+          </a>
+        </template>
       </div>
     </main>
+
+    <LinkOptionsModal
+      v-model="modalAbierto"
+      :title="estadoModal?.nombre"
+      :buttons="estadoModal?.opciones ?? []"
+    />
   </div>
 </template>
 
@@ -87,7 +120,7 @@ header p {
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
+  gap: 1rem;
   max-width: 1600px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -98,18 +131,21 @@ header p {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem 1.5rem;
-  border-radius: 10px;
+  padding: 1rem 0.6rem;
+  border: none;
+  border-radius: 8px;
   background: #6d1a2a;
   color: #fff;
-  font-size: 1.15rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
   transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  line-height: 1.3;
-  min-height: 160px;
+  line-height: 1.2;
+  min-height: unset;
+  width: 100%;
 }
 
 .btn:hover:not(.disabled) {
@@ -129,15 +165,21 @@ header p {
   pointer-events: none;
 }
 
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (max-width: 480px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   header h1 {
