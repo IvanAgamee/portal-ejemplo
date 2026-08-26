@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 
   const { placa = '', folio = '' } = req.body ?? {}
 
-  // Step 1: POST to buscar.php — PHP validates plate+folio, stores in session, then JS-redirects
+  // POST a buscar.php — PHP valida placa+folio, almacena en sesión, luego JS-redirects
   const step1 = await fetch(BUSCAR, {
     method: 'POST',
     headers: {
@@ -21,11 +21,11 @@ export default async function handler(req, res) {
     }).toString(),
   })
 
-  // The PHP session cookie (CONTROLVEHICULAR_REC) is the first Set-Cookie header
+  // La cookie de sesión de PHP (CONTROLVEHICULAR_REC) es la primera cabecera Set-Cookie
   const cookieHeader = (step1.headers.get('set-cookie') ?? '').split(';')[0]
   const html1 = await step1.text()
 
-  // Extract the JS window.location redirect target
+  // Extraer el destino del redirect de JS window.location
   const m = html1.match(/window\.location\s*=\s*["']([^"']+)["']/)
   if (!m) return res.status(500).json({ error: 'Respuesta inesperada del portal' })
 
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ encontrado: false })
   }
 
-  // Step 2: GET the success page with the PHP session cookie so it can read the stored result
+  // Step 2: GET a la página de éxito con la cookie de sesión de PHP para que pueda leer el resultado almacenado
   const successUrl = new URL(m[1], BUSCAR).href
   const step2 = await fetch(successUrl, {
     headers: {

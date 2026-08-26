@@ -1,18 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/oaxaca",  "destination": "/api/oaxaca"  },
-    { "source": "/api/jalisco", "destination": "/api/jalisco" },
-    { "source": "/api/nayarit", "destination": "/api/nayarit" },
-    { "source": "/api/puebla",   "destination": "/api/puebla"   },
-    { "source": "/api/tlaxcala", "destination": "/api/tlaxcala" },
-    { "source": "/api/campeche",      "destination": "/api/campeche"      },
-    { "source": "/api/quintanaroo",   "destination": "/api/quintanaroo"   },
-    { "source": "/api/michoacan",     "destination": "/api/michoacan"     },
-    { "source": "/api/chihuahua",     "destination": "/api/chihuahua"     },
-    { "source": "/api/chiapas",       "destination": "/api/chiapas"       },
-    { "source": "/api/zacatecas",     "destination": "/api/zacatecas"     },
-    { "source": "/api/guerrero",      "destination": "/api/guerrero"      },
-    { "source": "/api/cdmx",          "destination": "/api/cdmx"          },
-    { "source": "/(.*)",              "destination": "/index.html"         }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

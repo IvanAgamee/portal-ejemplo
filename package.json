@@ -1,5 +1,6 @@
 {
-  "name": "portal",
+  "name": "innowave-portal-placas",
+  "description": "Portal de consulta de tenencia/refrendo vehicular por estado.",
   "private": true,
   "version": "0.0.0",
   "type": "module",

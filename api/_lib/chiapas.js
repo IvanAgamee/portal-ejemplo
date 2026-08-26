@@ -1,17 +1,7 @@
+import { extractCookies, UA_CHROME_120 } from './utils.js'
+
 // URL del portal de tenencia vehicular de Chiapas (ASP.NET)
 const BASE_URL = 'https://soluciones.finanzaschiapas.gob.mx/liquidacion_vehicular/default.aspx'
-
-// Extrae las cookies de la cabecera Set-Cookie de una respuesta HTTP.
-// Es necesario porque el portal puede enviar varias cookies separadas por coma
-// y hay que limpiar los atributos extra (Path, HttpOnly, etc.) para reenviarlas.
-function extractCookies(headers) {
-  const raw = headers.get('set-cookie') ?? ''
-  if (!raw) return ''
-  return raw
-    .split(/,(?=\s*[A-Za-z0-9_-]+=)/)
-    .map(c => c.split(';')[0].trim())
-    .join('; ')
-}
 
 // Busca el valor de un campo oculto dentro del HTML de una página ASP.NET.
 // ASP.NET guarda información del estado del servidor en campos como __VIEWSTATE
@@ -21,8 +11,6 @@ function extractField(html, name) {
   return (html.match(re) || [])[1] ?? ''
 }
 
-// Función principal que Vercel ejecuta cuando llega una petición a /api/chiapas.
-// Recibe placa y tipo de vehículo desde el frontend y devuelve el HTML del resultado.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
@@ -34,7 +22,7 @@ export default async function handler(req, res) {
     headers: {
       'Accept':          'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'es-MX,es;q=0.9',
-      'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'User-Agent':      UA_CHROME_120,
     },
   })
 
@@ -79,7 +67,7 @@ export default async function handler(req, res) {
       'Origin':          'https://soluciones.finanzaschiapas.gob.mx',
       'Accept':          'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'es-MX,es;q=0.9',
-      'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'User-Agent':      UA_CHROME_120,
     },
     body: body.toString(),
   })

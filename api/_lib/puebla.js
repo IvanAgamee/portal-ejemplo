@@ -1,3 +1,5 @@
+import { UA_CHROME_120 } from './utils.js'
+
 const BASE = 'https://rl.puebla.gob.mx'
 
 export default async function handler(req, res) {
@@ -19,7 +21,7 @@ export default async function handler(req, res) {
       headers: {
         'Accept':     'application/json',
         'Referer':    `${BASE}/PagosVehiculo`,
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'User-Agent': UA_CHROME_120,
       },
     }
   )

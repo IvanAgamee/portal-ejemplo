@@ -1,21 +1,8 @@
+import { extractCookies, UA_CHROME_120 } from './utils.js'
+
 // URL del portal de refrendo digital vehicular de Michoacán (PHP)
 const BASE_URL = 'https://refrendodigital.michoacan.gob.mx/'
 
-// Extrae las cookies de la cabecera Set-Cookie de una respuesta HTTP.
-// El portal puede enviar varias cookies (sesión + balanceo AWS) separadas por coma;
-// hay que dividirlas correctamente y quedarse solo con el par nombre=valor.
-function extractCookies(headers) {
-  const raw = headers.get('set-cookie') ?? ''
-  if (!raw) return ''
-  // Dividir en coma solo cuando va seguida del inicio de una nueva cookie (nombre=)
-  return raw
-    .split(/,(?=\s*[A-Za-z0-9_-]+=)/)
-    .map(c => c.split(';')[0].trim())
-    .join('; ')
-}
-
-// Función principal que Vercel ejecuta cuando llega una petición a /api/michoacan.
-// Recibe placa y número de serie desde el frontend y devuelve el HTML del resultado.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
@@ -29,7 +16,7 @@ export default async function handler(req, res) {
     headers: {
       'Accept':          'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'es-MX,es;q=0.9',
-      'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'User-Agent':      UA_CHROME_120,
     },
   })
 
@@ -55,7 +42,7 @@ export default async function handler(req, res) {
       'Origin':        'https://refrendodigital.michoacan.gob.mx',
       'Accept':        'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'es-MX,es;q=0.9',
-      'User-Agent':    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      'User-Agent':    UA_CHROME_120,
     },
     body: new URLSearchParams({
       placa:                    placa.trim().toUpperCase(),

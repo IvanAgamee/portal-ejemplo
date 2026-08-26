@@ -1,4 +1,6 @@
-// Endpoints del portal de tenencia de Guerrero. 
+import { UA_CHROME_120 } from './utils.js'
+
+// Endpoints del portal de tenencia de Guerrero.
 const BUSCA_VEH = 'https://esefina.ingresos-guerrero.gob.mx/Tenencia/ModuloExterno/BuscaVeh.php'
 const REFERER   = 'https://esefina.ingresos-guerrero.gob.mx/Tenencia/ModuloExterno/'
 
@@ -7,7 +9,7 @@ const HEADERS = {
   'Content-Type':    'application/x-www-form-urlencoded',
   'Referer':         REFERER,
   'Origin':          'https://esefina.ingresos-guerrero.gob.mx',
-  'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+  'User-Agent':      UA_CHROME_120,
   'X-Requested-With': 'XMLHttpRequest',
 }
 

@@ -1,13 +1,6 @@
-const BASE = 'https://data.finanzas.cdmx.gob.mx'
+import { extractCookies, UA_CHROME_124 } from './utils.js'
 
-function extractCookies(headers) {
-  const raw = headers.get('set-cookie') ?? ''
-  if (!raw) return ''
-  return raw
-    .split(/,(?=\s*[A-Za-z0-9_-]+=)/)
-    .map(c => c.split(';')[0].trim())
-    .join('; ')
-}
+const BASE = 'https://data.finanzas.cdmx.gob.mx'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
@@ -19,7 +12,7 @@ export default async function handler(req, res) {
       headers: {
         'Accept':          'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'es-MX,es;q=0.9',
-        'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'User-Agent':      UA_CHROME_124,
       },
     })
 
@@ -36,7 +29,7 @@ export default async function handler(req, res) {
       headers: {
         'Cookie':     cookies,
         'Referer':    `${BASE}/consulta_adeudos`,
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'User-Agent': UA_CHROME_124,
       },
     })
 
@@ -72,7 +65,7 @@ export default async function handler(req, res) {
         'X-Requested-With': 'XMLHttpRequest',
         'Referer':         `${BASE}/consulta_adeudos`,
         'Cookie':          cookies,
-        'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'User-Agent':      UA_CHROME_124,
       },
       body: body.toString(),
     })

@@ -78,7 +78,7 @@ const modoManual      = ref(false)
 function detectarEstadoPorPlaca(val) {
   const p = val.trim().toUpperCase().replace(/[-\s.]/g, '')
   if (p.length < 2) return null
-  // Prefijos más específicos primero para evitar colisiones
+  // Prefijos 
   if (/^QROO/.test(p))  return 'quintanaroo'
   if (/^TLAX/.test(p))  return 'tlaxcala'
   if (/^CAM/.test(p))   return 'campeche'

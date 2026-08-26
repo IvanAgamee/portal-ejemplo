@@ -31,7 +31,7 @@ const estados = [
   { nombre: 'Puebla', url: 'https://rl.puebla.gob.mx/AdeudoVehicular/' },
   { nombre: 'Querétaro', url: 'https://tenencia.queretaro.gob.mx/' },
   { nombre: 'Quintana Roo', url: 'https://satq.qroo.gob.mx/controlvehicular/' },
-  { nombre: 'San Luis Potosí', url: 'https://satq.qroo.gob.mx/controlvehicular/' },
+  { nombre: 'San Luis Potosí' },
   { nombre: 'Sinaloa', url: 'https://ciudadano.sinaloa.gob.mx/tramites/tenencia-y-calcomania-vehicular' },
   { nombre: 'Sonora', url: 'https://cuentaunica.siiafhacienda.gob.mx/ExpressVehicular/Verificacion' },
   { nombre: 'Tabasco', url: 'https://llavecanje.tabasco.gob.mx/' },
